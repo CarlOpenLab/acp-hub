@@ -1,4 +1,4 @@
-import type { AgentAdapter, AgentSession, SessionEvent } from '@cc-heart/acp-hub-core';
+import type { AgentAdapter, AgentSession, SessionEvent } from '@cc-heart/acp-hub';
 import type { Scenario } from './scenarios.js';
 
 export interface ScenarioResult {

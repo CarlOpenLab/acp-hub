@@ -1,0 +1,75 @@
+{
+  "name": "@cc-heart/acp-hub",
+  "version": "0.1.0",
+  "license": "MIT",
+  "keywords": [
+    "acp",
+    "agent-client-protocol",
+    "coding-agent",
+    "adapter",
+    "claude-code",
+    "codex",
+    "gateway",
+    "json-rpc",
+    "stdio"
+  ],
+  "homepage": "https://github.com/CarlOpenLab/acp-hub#readme",
+  "bugs": "https://github.com/CarlOpenLab/acp-hub/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CarlOpenLab/acp-hub.git",
+    "directory": "packages/acp-hub"
+  },
+  "description": "Unified typed ACP adapter harness, agent presets, launch helpers, and HTTP+SSE gateway for coding agents",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./presets": {
+      "types": "./dist/presets/index.d.ts",
+      "import": "./dist/presets/index.js"
+    },
+    "./launch": {
+      "types": "./dist/launch/index.d.ts",
+      "import": "./dist/launch/index.js"
+    },
+    "./gateway": {
+      "types": "./dist/gateway/index.d.ts",
+      "import": "./dist/gateway/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "typecheck": "tsc -p . --noEmit",
+    "test": "node --test --import tsx test/*.test.ts",
+    "clean": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\"",
+    "gateway:smoke": "tsx scripts/gateway-smoke.mts",
+    "gateway:replay": "tsx scripts/gateway-replay.mts"
+  },
+  "dependencies": {
+    "@agentclientprotocol/sdk": "^1.4.0",
+    "cross-spawn": "^7.0.6"
+  },
+  "devDependencies": {
+    "@types/cross-spawn": "^6.0.6",
+    "@types/node": "^24.10.1",
+    "tsx": "^4.20.3",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

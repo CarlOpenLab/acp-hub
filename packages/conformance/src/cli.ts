@@ -7,7 +7,7 @@
  *
  * Exits non-zero when any scenario fails.
  */
-import { createAcpAgentAdapter, type AgentLaunchSpec } from '@cc-heart/acp-hub-core';
+import { createAcpAgentAdapter, type AgentLaunchSpec } from '@cc-heart/acp-hub';
 import { runConformance, formatReport } from './runner.js';
 import { BASELINE_SCENARIOS, FAKE_AGENT_SCENARIOS } from './scenarios.js';
 

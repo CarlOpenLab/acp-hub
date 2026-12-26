@@ -10,7 +10,7 @@ import {
   createAcpAgentAdapter,
   readExtensionCapability,
   type SessionEvent,
-} from '@cc-heart/acp-hub-adapter-codex';
+} from '@cc-heart/acp-hub';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const fakeAgentPath = path.join(here, '..', '..', 'fake-agent', 'agent.mjs');

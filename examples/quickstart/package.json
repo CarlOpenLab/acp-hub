@@ -1,6 +1,6 @@
 {
   "name": "@cc-heart/acp-hub-example-quickstart",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "license": "MIT",
   "private": true,
   "type": "module",
@@ -10,13 +10,12 @@
     "claude": "tsx src/main.ts claude",
     "pi": "tsx src/main.ts pi",
     "omp": "tsx src/main.ts oh-my-pi",
-    "deepseek": "tsx src/main.ts deepseek"
+    "deepseek": "tsx src/main.ts dsh",
+    "opencode": "tsx src/main.ts opencode",
+    "antigravity": "tsx src/main.ts antigravity"
   },
   "dependencies": {
-    "@cc-heart/acp-hub-adapter-claude": "workspace:*",
-    "@cc-heart/acp-hub-adapter-codex": "workspace:*",
-    "@cc-heart/acp-hub-adapter-deepseek": "workspace:*",
-    "@cc-heart/acp-hub-adapter-pi": "workspace:*"
+    "@cc-heart/acp-hub": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^24.10.1",
