@@ -23,7 +23,7 @@
     "selftest": "tsx scripts/selftest.mts"
   },
   "dependencies": {
-    "@cc-heart/acp-hub-core": "workspace:*"
+    "@cc-heart/acp-hub": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^24.10.1",

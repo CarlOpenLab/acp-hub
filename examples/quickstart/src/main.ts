@@ -7,36 +7,12 @@
  *
  *   pnpm codex   "帮我写一个 hello world"
  */
-import {
-  createClaudeAdapter,
-  createCodexAdapter,
-  createDeepSeekAdapter,
-  createOhMyPiAdapter,
-  createPiAdapter,
-  type AgentAdapter,
-} from './factory.js';
+import { createPresetAdapter } from './factory.js';
 
 const agentId = process.argv[2] ?? 'codex';
 const userPrompt = process.argv.slice(3).join(' ') || '用一句话介绍你自己';
 
-function createAdapter(id: string): AgentAdapter {
-  switch (id) {
-    case 'claude':
-      return createClaudeAdapter();
-    case 'codex':
-      return createCodexAdapter();
-    case 'pi':
-      return createPiAdapter();
-    case 'oh-my-pi':
-      return createOhMyPiAdapter();
-    case 'deepseek':
-      return createDeepSeekAdapter();
-    default:
-      throw new Error(`Unknown agent: ${id} (expected claude|codex|pi|oh-my-pi|deepseek)`);
-  }
-}
-
-const adapter = createAdapter(agentId);
+const adapter = createPresetAdapter(agentId);
 
 try {
   const capabilities = await adapter.connect();

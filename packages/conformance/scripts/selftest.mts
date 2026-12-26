@@ -5,7 +5,7 @@
  */
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createAcpAgentAdapter } from '@cc-heart/acp-hub-core';
+import { createAcpAgentAdapter } from '@cc-heart/acp-hub';
 import { runConformance, formatReport } from '../src/runner.js';
 import { FAKE_AGENT_SCENARIOS } from '../src/scenarios.js';
 

@@ -4,7 +4,7 @@ import type {
   AgentCapabilities,
   AgentSession,
   SessionEvent,
-} from '@cc-heart/acp-hub-core';
+} from '@cc-heart/acp-hub';
 
 export const KNOWN_EVENT_TYPES = new Set([
   'message_delta',
@@ -15,6 +15,7 @@ export const KNOWN_EVENT_TYPES = new Set([
   'usage',
   'session_info',
   'mode_update',
+  'config_update',
   'commands_update',
   'permission_request',
   'agent_error',
