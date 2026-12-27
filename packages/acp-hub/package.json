@@ -56,6 +56,7 @@
     "typecheck": "tsc -p . --noEmit",
     "test": "node --test --import tsx test/*.test.ts",
     "clean": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\"",
+    "prepack": "tsc -p .",
     "gateway:smoke": "tsx scripts/gateway-smoke.mts",
     "gateway:replay": "tsx scripts/gateway-replay.mts"
   },
