@@ -52,12 +52,17 @@ export interface GatewayServer {
   close(): Promise<void>;
 }
 
+interface SseSubscriber {
+  write(chunk: string): void;
+  end(): void;
+}
+
 interface SessionEntry {
   sessionId: string;
   agentId: string;
   policy: PermissionPolicy;
   session: AgentSession;
-  subscribers: Set<(chunk: string) => void>;
+  subscribers: Set<SseSubscriber>;
   turn: Promise<unknown> | null;
   /** Monotonic seq for SSE frames + bounded in-memory log backing `?lastSeq=` replay. */
   nextSeq: number;
@@ -121,7 +126,14 @@ export function createGatewayServer(options: GatewayOptions): GatewayServer {
     if (entry.log.length > maxLogEntries) {
       entry.log.splice(0, entry.log.length - maxLogEntries);
     }
-    for (const subscriber of entry.subscribers) subscriber(frame);
+    for (const subscriber of entry.subscribers) subscriber.write(frame);
+  }
+
+  /** Close every SSE response for a session; leaving them open keeps sockets alive. */
+  function endSubscribers(entry: SessionEntry): void {
+    const subscribers = [...entry.subscribers];
+    entry.subscribers.clear();
+    for (const subscriber of subscribers) subscriber.end();
   }
 
   function pumpEvents(entry: SessionEntry): void {
@@ -146,6 +158,7 @@ export function createGatewayServer(options: GatewayOptions): GatewayServer {
       }
       if (sessions.get(entry.sessionId) === entry) sessions.delete(entry.sessionId);
       broadcast(entry, { kind: 'closed' });
+      endSubscribers(entry);
     })();
   }
 
@@ -185,8 +198,13 @@ export function createGatewayServer(options: GatewayOptions): GatewayServer {
       'cache-control': 'no-cache',
       connection: 'keep-alive',
     });
-    const subscriber = (chunk: string): void => {
-      response.write(chunk);
+    const subscriber: SseSubscriber = {
+      write(chunk: string): void {
+        if (!response.writableEnded && !response.destroyed) response.write(chunk);
+      },
+      end(): void {
+        if (!response.writableEnded && !response.destroyed) response.end();
+      },
     };
     // Subscribe BEFORE replaying: the replay loop below is synchronous, so no
     // broadcast can interleave — no gaps, no duplicates.
@@ -422,6 +440,7 @@ export function createGatewayServer(options: GatewayOptions): GatewayServer {
       closing = true;
       for (const entry of [...sessions.values()]) {
         await entry.session.dispose().catch(() => {});
+        endSubscribers(entry);
       }
       sessions.clear();
       for (const { adapter } of adapters.values()) {
@@ -431,6 +450,10 @@ export function createGatewayServer(options: GatewayOptions): GatewayServer {
       await new Promise<void>((resolve) => {
         if (!server || boundPort === undefined) return resolve();
         server.close(() => resolve());
+        // Keep-alive sockets opened by clients (e.g. fetch pools) are not
+        // closed by server.close() on every Node version; drop them so close()
+        // always settles.
+        server.closeIdleConnections?.();
       });
       boundPort = undefined;
     },
