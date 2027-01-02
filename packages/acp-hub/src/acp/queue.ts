@@ -68,6 +68,10 @@ export class EventQueue<T> implements AsyncIterable<T> {
    * Wait for the next item, giving up after `timeoutMs`. On timeout the
    * reservation is removed before resolving; when an item arrives first the
    * timer is cleared immediately so no timers leak during high-rate streaming.
+   *
+   * The timer stays referenced on purpose: an unref'd timer lets the event
+   * loop drain before the timeout fires, so the returned promise would never
+   * settle in a process with no other handles (CLI consumers, tests).
    */
   nextWithTimeout(timeoutMs: number): Promise<IteratorResult<T> | 'timeout'> {
     if (this.#items.length > 0) {
@@ -96,7 +100,6 @@ export class EventQueue<T> implements AsyncIterable<T> {
         if (index >= 0) this.#waiters.splice(index, 1);
         resolve('timeout');
       }, timeoutMs);
-      if (typeof timer === 'object' && 'unref' in timer) timer.unref();
     });
   }
 
